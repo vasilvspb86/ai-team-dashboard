@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Product Team · 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:            #07070f;
+      --surface:       rgba(255,255,255,0.04);
+      --surface-h:     rgba(255,255,255,0.07);
+      --border:        rgba(255,255,255,0.08);
+      --border-h:      rgba(255,255,255,0.18);
+      --blue:          #38bdf8;
+      --purple:        #a78bfa;
+      --pink:          #f472b6;
+      --green:         #34d399;
+      --amber:         #fbbf24;
+      --red:           #f87171;
+      --text:          #eef2ff;
+      --muted:         rgba(238,242,255,0.48);
+      --subtle:        rgba(238,242,255,0.2);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 400;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ── grid background ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(56,189,248,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56,189,248,.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── ambient glows ── */
+    .amb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(140px);
+      pointer-events: none;
+      z-index: 0;
+      animation: ambPulse 8s ease-in-out infinite alternate;
+    }
+    .amb-1 { width:640px; height:640px; background:radial-gradient(circle,#6366f1,transparent); top:-220px;  right:-200px; opacity:.13; animation-delay:0s;   }
+    .amb-2 { width:420px; height:420px; background:radial-gradient(circle,#38bdf8,transparent); bottom:18%;  left:-100px;  opacity:.12; animation-delay:3s;   }
+    .amb-3 { width:320px; height:320px; background:radial-gradient(circle,#ec4899,transparent); bottom:-80px; right:22%;   opacity:.1;  animation-delay:6s;   }
+
+    @keyframes ambPulse { from{opacity:.08} to{opacity:.18} }
+
+    /* ── base layout ── */
+    main   { position:relative; z-index:1; }
+    .wrap  { max-width:1180px; margin:0 auto; padding:0 40px; }
+    .divider { height:1px; background:linear-gradient(90deg,transparent,var(--border-h),transparent); }
+
+    /* ══════════════════════════════════════════
+       HERO
+    ══════════════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 140px 0 100px;
+      position: relative;
+    }
+
+    .eyebrow-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 36px;
+      opacity: 0;
+      animation: fadeUp .8s ease .15s forwards;
+    }
+    .badge {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+    }
+    .badge-blue   { color:var(--blue);   background:rgba(56,189,248,.09);  border:1px solid rgba(56,189,248,.25); }
+    .badge-purple { color:var(--purple); background:rgba(167,139,250,.09); border:1px solid rgba(167,139,250,.25); }
+
+    .hero-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(54px,7.5vw,104px);
+      line-height: .92;
+      letter-spacing: -.03em;
+      margin-bottom: 44px;
+      opacity: 0;
+      animation: fadeUp .85s ease .35s forwards;
+    }
+    .hero-title .plain { display:block; color:var(--text); }
+    .hero-title .grad  {
+      display: block;
+      background: linear-gradient(100deg, var(--blue) 0%, var(--purple) 55%, var(--pink) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      max-width: 560px;
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 64px;
+      opacity: 0;
+      animation: fadeUp .85s ease .55s forwards;
+    }
+
+    .hero-kpis {
+      display: flex;
+      gap: 56px;
+      opacity: 0;
+      animation: fadeUp .85s ease .75s forwards;
+    }
+    .kpi-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 44px;
+      font-weight: 700;
+      background: linear-gradient(130deg, var(--blue), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 44px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      opacity: 0;
+      animation: fadeIn 1s ease 1.6s forwards;
+    }
+    .scroll-cue-line {
+      width: 1px;
+      height: 44px;
+      background: linear-gradient(to bottom, var(--blue), transparent);
+      animation: cueFlicker 2.2s ease-in-out infinite;
+    }
+    @keyframes cueFlicker { 0%,100%{opacity:.3} 50%{opacity:1} }
+
+    /* ══════════════════════════════════════════
+       SECTIONS
+    ══════════════════════════════════════════ */
+    .section { padding: 120px 0; }
+
+    .sec-head { margin-bottom: 64px; }
+    .sec-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 16px;
+    }
+    .sec-label::before { content:''; display:block; width:22px; height:1px; background:var(--blue); }
+    .sec-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(36px,4vw,58px);
+      font-weight: 700;
+      letter-spacing: -.025em;
+      line-height: 1.05;
+    }
+    .sec-title em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .sec-desc { margin-top:16px; font-size:15px; color:var(--muted); max-width:520px; }
+
+    /* ── glass card ── */
+    .glass {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: background .3s, border-color .3s, transform .3s, box-shadow .3s;
+    }
+    .glass:hover {
+      background: var(--surface-h);
+      border-color: var(--border-h);
+      transform: translateY(-5px);
+      box-shadow: 0 24px 64px rgba(0,0,0,.45);
+    }
+
+    /* ══════════════════════════════════════════
+       TEAM CARDS
+    ══════════════════════════════════════════ */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+      gap: 20px;
+    }
+    .t-card {
+      padding: 36px 30px;
+      position: relative;
+      overflow: hidden;
+    }
+    .t-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--tc-accent);
+      border-radius: 20px 20px 0 0;
+    }
+    .t-card::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; right: -40px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, var(--tc-glow), transparent 70%);
+      pointer-events: none;
+    }
+    .t-icon {
+      width: 50px; height: 50px;
+      border-radius: 14px;
+      background: var(--tc-icon-bg);
+      border: 1px solid var(--tc-icon-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+    .t-role {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+    .t-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 20px;
+      line-height: 1.25;
+    }
+    .powers { list-style: none; display:flex; flex-direction:column; gap:9px; }
+    .powers li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .powers li::before {
+      content: '';
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--tc-dot);
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    /* ══════════════════════════════════════════
+       ASSESSMENT
+    ══════════════════════════════════════════ */
+    .assess-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    #radarCanvas { width:100%; max-width:480px; display:block; margin:0 auto; }
+
+    .score-list { display:flex; flex-direction:column; gap:18px; }
+    .sc-row {}
+    .sc-meta { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; }
+    .sc-label { font-size:13.5px; font-weight:500; color:var(--text); }
+    .sc-num   { font-family:'Syne',sans-serif; font-size:14px; font-weight:700; color:var(--text); }
+    .sc-num sub { font-size:10px; opacity:.45; }
+    .bar-bg   { height:5px; background:rgba(255,255,255,0.06); border-radius:100px; overflow:hidden; }
+    .bar-fill { height:100%; border-radius:100px; width:0; transition:width 1.3s cubic-bezier(.4,0,.2,1); }
+    .tier-tag {
+      display:inline-block; margin-top:5px;
+      font-size:9px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+      padding:2px 9px; border-radius:100px;
+    }
+    .t-emerging  { background:rgba(248, 113,113,.13); color:var(--red);   border:1px solid rgba(248,113,113,.2); }
+    .t-developing{ background:rgba(251,191, 36,.13); color:var(--amber); border:1px solid rgba(251,191, 36,.2); }
+    .t-advanced  { background:rgba( 56,189,248,.13); color:var(--blue);  border:1px solid rgba( 56,189,248,.2); }
+    .t-expert    { background:rgba( 52,211,153,.13); color:var(--green); border:1px solid rgba( 52,211,153,.2); }
+
+    .legend {
+      display:flex; gap:18px; flex-wrap:wrap;
+      margin-top:28px; padding-top:20px;
+      border-top:1px solid var(--border);
+    }
+    .leg-item { display:flex; align-items:center; gap:7px; font-size:11px; color:var(--muted); }
+    .leg-dot  { width:8px; height:8px; border-radius:50%; }
+
+    /* ══════════════════════════════════════════
+       WINS
+    ══════════════════════════════════════════ */
+    .wins-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    .win-card {
+      padding: 44px 36px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .win-card::after {
+      content:'';
+      position:absolute; bottom:-70px; left:50%; transform:translateX(-50%);
+      width:220px; height:220px;
+      background:radial-gradient(circle,var(--wc-glow),transparent 70%);
+      pointer-events:none;
+    }
+    .w-icon { font-size:36px; display:block; margin-bottom:18px; }
+    .w-num  {
+      font-family:'Syne',sans-serif;
+      font-size:68px; font-weight:800; line-height:1;
+      background: var(--wc-grad);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      margin-bottom:8px;
+    }
+    .w-label { font-family:'Syne',sans-serif; font-size:17px; font-weight:600; color:var(--text); margin-bottom:10px; }
+    .w-desc  { font-size:13px; color:var(--muted); line-height:1.55; }
+
+    /* ══════════════════════════════════════════
+       ROADMAP
+    ══════════════════════════════════════════ */
+    .roadmap-wrap { position:relative; padding:72px 0 0; }
+    .rm-line {
+      position:absolute; top:0; left:8%; right:8%; height:1px;
+      background:linear-gradient(90deg, transparent, var(--blue) 20%, var(--purple) 50%, var(--pink) 80%, transparent);
+    }
+    .rm-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+    .milestone { display:flex; flex-direction:column; align-items:center; }
+    .ms-dot {
+      width:16px; height:16px;
+      border-radius:50%;
+      background: var(--ms-col);
+      box-shadow: 0 0 0 4px var(--ms-ring), 0 0 24px var(--ms-glow);
+      margin-bottom:28px;
+      position:relative; top:-8px;
+    }
+    .ms-card { padding:28px 24px; width:100%; border-radius:16px; text-align:center; }
+    .ms-q     { font-size:10px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--ms-col); margin-bottom:10px; }
+    .ms-title { font-family:'Syne',sans-serif; font-size:18px; font-weight:700; color:var(--text); margin-bottom:10px; }
+    .ms-desc  { font-size:13px; color:var(--muted); line-height:1.55; }
+
+    /* ══════════════════════════════════════════
+       QUOTE
+    ══════════════════════════════════════════ */
+    .quote-sec { padding:120px 0; text-align:center; }
+    .q-mark {
+      font-family:'Syne',sans-serif;
+      font-size:140px; line-height:.45;
+      color:rgba(56,189,248,.13);
+      margin-bottom:28px; display:block;
+    }
+    .q-text {
+      font-family:'Syne',sans-serif;
+      font-size:clamp(24px,3vw,40px);
+      font-weight:600; line-height:1.3;
+      letter-spacing:-.02em;
+      max-width:820px; margin:0 auto 32px;
+      background:linear-gradient(135deg,var(--text) 0%,var(--muted) 100%);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+    .q-author { font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+
+    /* ══════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════ */
+    .footer {
+      padding:40px 0;
+      border-top:1px solid var(--border);
+      display:flex; justify-content:space-between; align-items:center;
+    }
+    .f-brand { font-family:'Syne',sans-serif; font-size:14px; font-weight:700; color:var(--text); }
+    .f-note  { font-size:11px; color:var(--subtle); }
+
+    /* ══════════════════════════════════════════
+       ANIMATIONS & SCROLL REVEAL
+    ══════════════════════════════════════════ */
+    @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .72s ease, transform .72s ease;
+    }
+    .reveal.in { opacity:1; transform:translateY(0); }
+    .d1 { transition-delay:.08s; }
+    .d2 { transition-delay:.18s; }
+    .d3 { transition-delay:.28s; }
+    .d4 { transition-delay:.38s; }
+
+    /* ── responsive ── */
+    @media(max-width:768px){
+      .wrap { padding:0 22px; }
+      .assess-layout { grid-template-columns:1fr; }
+      .wins-grid  { grid-template-columns:1fr; }
+      .rm-grid    { grid-template-columns:1fr; }
+      .rm-line    { display:none; }
+      .hero-kpis  { flex-wrap:wrap; gap:28px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="amb amb-1"></div>
+<div class="amb amb-2"></div>
+<div class="amb amb-3"></div>
+
+<main>
+
+  <!-- ═══════════════════ HERO ═══════════════════ -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow-row">
+        <span class="badge badge-blue">March 2026</span>
+        <span class="badge badge-purple">AI Maturity Report</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="plain">We build the</span>
+        <span class="grad">intelligence</span>
+        <span class="plain">enterprises trust.</span>
+      </h1>
+
+      <p class="hero-sub">
+        A compact team of 4–5 turning ambitious enterprise requirements into
+        production-grade AI agents — powering Sales and Customer Support
+        for clients who cannot afford to fail.
+      </p>
+
+      <div class="hero-kpis">
+        <div>
+          <div class="kpi-num">4–5</div>
+          <div class="kpi-label">Team Members</div>
+        </div>
+        <div>
+          <div class="kpi-num">2</div>
+          <div class="kpi-label">Agent Products Live</div>
+        </div>
+        <div>
+          <div class="kpi-num">62<span style="font-size:22px;opacity:.6">/100</span></div>
+          <div class="kpi-label">Avg AI Maturity</div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue">
+      <span>Scroll</span>
+      <div class="scroll-cue-line"></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════ TEAM ═══════════════════ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-label">The People</div>
+        <h2 class="sec-title">Small team.<br><em>Massive impact.</em></h2>
+        <p class="sec-desc">Each role is a force multiplier. Together we design, build, and ship AI agents that redefine enterprise operations.</p>
+      </div>
+
+      <div class="team-grid">
+
+        <div class="glass t-card reveal d1" style="
+          --tc-accent: linear-gradient(90deg,#38bdf8,#818cf8);
+          --tc-glow:   rgba(56,189,248,.12);
+          --tc-icon-bg:     rgba(56,189,248,.1);
+          --tc-icon-border: rgba(56,189,248,.2);
+          --tc-dot: #38bdf8;">
+          <div class="t-icon">🗺️</div>
+          <div class="t-role">Leadership</div>
+          <div class="t-title">Project Manager</div>
+          <ul class="powers">
+            <li>Orchestrates delivery across every waterfall stage</li>
+            <li>Shields the team from scope creep and client drift</li>
+            <li>Keeps enterprise timelines on track — always</li>
+          </ul>
+        </div>
+
+        <div class="glass t-card reveal d2" style="
+          --tc-accent: linear-gradient(90deg,#a78bfa,#f472b6);
+          --tc-glow:   rgba(167,139,250,.12);
+          --tc-icon-bg:     rgba(167,139,250,.1);
+          --tc-icon-border: rgba(167,139,250,.2);
+          --tc-dot: #a78bfa;">
+          <div class="t-icon">🧭</div>
+          <div class="t-role">Product &amp; Strategy</div>
+          <div class="t-title">Product Owner / Business Analyst</div>
+          <ul class="powers">
+            <li>Translates business goals into precise AI-agent specs</li>
+            <li>AI-powered requirement writing &amp; refinement</li>
+            <li>The bridge between client intent and engineering truth</li>
+          </ul>
+        </div>
+
+        <div class="glass t-card reveal d3" style="
+          --tc-accent: linear-gradient(90deg,#34d399,#38bdf8);
+          --tc-glow:   rgba(52,211,153,.12);
+          --tc-icon-bg:     rgba(52,211,153,.1);
+          --tc-icon-border: rgba(52,211,153,.2);
+          --tc-dot: #34d399;">
+          <div class="t-icon">⚙️</div>
+          <div class="t-role">Engineering</div>
+          <div class="t-title">Developer I</div>
+          <ul class="powers">
+            <li>Builds and deploys customer-facing agent infrastructure</li>
+            <li>Multi-channel integration architecture</li>
+            <li>Rapid prompt engineering &amp; iteration cycles</li>
+          </ul>
+        </div>
+
+        <div class="glass t-card reveal d4" style="
+          --tc-accent: linear-gradient(90deg,#fbbf24,#f472b6);
+          --tc-glow:   rgba(251,191,36,.12);
+          --tc-icon-bg:     rgba(251,191,36,.1);
+          --tc-icon-border: rgba(251,191,36,.2);
+          --tc-dot: #fbbf24;">
+          <div class="t-icon">🔧</div>
+          <div class="t-role">Engineering</div>
+          <div class="t-title">Developer II</div>
+          <ul class="powers">
+            <li>Agent orchestration &amp; pipeline design</li>
+            <li>Data analysis and output quality evaluation</li>
+            <li>DevOps, deployment reliability, and CI/CD</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════ ASSESSMENT ═══════════════════ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-label">AI Maturity Assessment</div>
+        <h2 class="sec-title">Where we <em>stand.</em><br>Where we're <em>going.</em></h2>
+        <p class="sec-desc">Honest benchmarking across 6 dimensions. Knowing our gaps is how we close them.</p>
+      </div>
+
+      <div class="assess-layout">
+        <div class="reveal">
+          <canvas id="radarCanvas" width="480" height="480"></canvas>
+        </div>
+        <div>
+          <div class="score-list reveal d1" id="scoreList"></div>
+          <div class="legend reveal d2">
+            <div class="leg-item"><div class="leg-dot" style="background:var(--red)"></div>Emerging (0–50)</div>
+            <div class="leg-item"><div class="leg-dot" style="background:var(--amber)"></div>Developing (51–65)</div>
+            <div class="leg-item"><div class="leg-dot" style="background:var(--blue)"></div>Advanced (66–80)</div>
+            <div class="leg-item"><div class="leg-dot" style="background:var(--green)"></div>Expert (81–100)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════ WINS ═══════════════════ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-label">Achievements</div>
+        <h2 class="sec-title">Proof we <em>ship.</em></h2>
+      </div>
+      <div class="wins-grid">
+
+        <div class="glass win-card reveal d1"
+          style="--wc-glow:rgba(56,189,248,.14);--wc-grad:linear-gradient(135deg,#38bdf8,#818cf8)">
+          <span class="w-icon">🚀</span>
+          <div class="w-num" data-target="2">0</div>
+          <div class="w-label">Enterprise Agents Shipped</div>
+          <div class="w-desc">Production-grade AI agents live across Sales and Customer Support channels for enterprise clients.</div>
+        </div>
+
+        <div class="glass win-card reveal d2"
+          style="--wc-glow:rgba(167,139,250,.14);--wc-grad:linear-gradient(135deg,#a78bfa,#f472b6)">
+          <span class="w-icon">📄</span>
+          <div class="w-num" data-target="100" data-suffix="%">0</div>
+          <div class="w-label">AI-Assisted Specs</div>
+          <div class="w-desc">Every requirement is now written, iterated, and validated with AI — faster and tighter than ever.</div>
+        </div>
+
+        <div class="glass win-card reveal d3"
+          style="--wc-glow:rgba(52,211,153,.14);--wc-grad:linear-gradient(135deg,#34d399,#38bdf8)">
+          <span class="w-icon">⚡</span>
+          <div class="w-num" data-target="3" data-suffix="×">0</div>
+          <div class="w-label">Prompt Iteration Velocity</div>
+          <div class="w-desc">Prompt refinement cycles run 3× faster since embedding AI into our development workflow.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════ ROADMAP ═══════════════════ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-label">Growth Roadmap</div>
+        <h2 class="sec-title">The road <em>ahead.</em></h2>
+        <p class="sec-desc">Three milestones. One direction: deeper capability, wider reach, stronger foundations.</p>
+      </div>
+      <div class="roadmap-wrap reveal">
+        <div class="rm-line"></div>
+        <div class="rm-grid">
+
+          <div class="milestone d1 reveal">
+            <div class="ms-dot" style="
+              --ms-col:#38bdf8;
+              box-shadow:0 0 0 4px rgba(56,189,248,.2),0 0 22px rgba(56,189,248,.45);
+              background:#38bdf8;"></div>
+            <div class="glass ms-card">
+              <div class="ms-q" style="color:#38bdf8">Q2 2026</div>
+              <div class="ms-title">QA Framework Launch</div>
+              <div class="ms-desc">Systematic testing for AI output quality. Automated evaluation metrics. The QA bottleneck — finally solved.</div>
+            </div>
+          </div>
+
+          <div class="milestone d2 reveal">
+            <div class="ms-dot" style="
+              box-shadow:0 0 0 4px rgba(167,139,250,.2),0 0 22px rgba(167,139,250,.45);
+              background:#a78bfa;"></div>
+            <div class="glass ms-card">
+              <div class="ms-q" style="color:#a78bfa">Q3 2026</div>
+              <div class="ms-title">Multi-Agent Orchestration</div>
+              <div class="ms-desc">Coordinated agent pipelines across channels. Coherent, maintainable infrastructure. DevOps complexity — conquered.</div>
+            </div>
+          </div>
+
+          <div class="milestone d3 reveal">
+            <div class="ms-dot" style="
+              box-shadow:0 0 0 4px rgba(244,114,182,.2),0 0 22px rgba(244,114,182,.45);
+              background:#f472b6;"></div>
+            <div class="glass ms-card">
+              <div class="ms-q" style="color:#f472b6">Q4 2026</div>
+              <div class="ms-title">Internal Agent Expansion</div>
+              <div class="ms-desc">From customer-facing to employee-facing. Doubling our product footprint. Building the fully intelligent enterprise.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════ QUOTE ═══════════════════ -->
+  <section class="quote-sec">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="q-mark">"</span>
+        <p class="q-text">The most powerful AI systems are not the largest —<br>they're the ones built by teams who care deeply about the humans on the other end.</p>
+        <p class="q-author">AI Product Team · March 2026</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div class="divider"></div>
+  <div class="wrap">
+    <div class="footer">
+      <div class="f-brand">AI Product Team</div>
+      <div class="f-note">Internal · Confidential · March 2026</div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+/* ═══════════════════════════════════════
+   ASSESSMENT DATA
+═══════════════════════════════════════ */
+const SCORES = [
+  { label:'Prompt Engineering',  short:'Prompt\nEngineering',  value:82, color:'#34d399' },
+  { label:'Agent Orchestration', short:'Agent\nOrchestration', value:61, color:'#fbbf24' },
+  { label:'QA & Evaluation',     short:'QA &\nEvaluation',     value:48, color:'#f87171' },
+  { label:'Data & Analytics',    short:'Data &\nAnalytics',    value:55, color:'#fbbf24' },
+  { label:'DevOps & Infra',      short:'DevOps\n& Infra',      value:52, color:'#fbbf24' },
+  { label:'Strategic AI Vision', short:'Strategic\nAI Vision', value:74, color:'#38bdf8' },
+];
+
+function tier(v) {
+  if (v >= 81) return { label:'Expert',     cls:'t-expert'     };
+  if (v >= 66) return { label:'Advanced',   cls:'t-advanced'   };
+  if (v >= 51) return { label:'Developing', cls:'t-developing' };
+  return              { label:'Emerging',   cls:'t-emerging'   };
+}
+
+function barColor(v) {
+  if (v >= 81) return '#34d399';
+  if (v >= 66) return '#38bdf8';
+  if (v >= 51) return '#fbbf24';
+  return '#f87171';
+}
+
+/* ── build score list ── */
+const list = document.getElementById('scoreList');
+SCORES.forEach(s => {
+  const t = tier(s.value);
+  const bc = barColor(s.value);
+  list.insertAdjacentHTML('beforeend', `
+    <div class="sc-row">
+      <div class="sc-meta">
+        <span class="sc-label">${s.label}</span>
+        <span class="sc-num">${s.value}<sub>/100</sub></span>
+      </div>
+      <div class="bar-bg">
+        <div class="bar-fill" data-w="${s.value}"
+          style="background:linear-gradient(90deg,${bc},${bc}99)"></div>
+      </div>
+      <span class="tier-tag ${t.cls}">${t.label}</span>
+    </div>
+  `);
+});
+
+/* ═══════════════════════════════════════
+   RADAR CHART
+═══════════════════════════════════════ */
+const CVS = document.getElementById('radarCanvas');
+const CTX = CVS.getContext('2d');
+const CW = CVS.width, CH = CVS.height;
+const CX = CW/2, CY = CH/2;
+const R  = Math.min(CW,CH) * .34;
+const N  = SCORES.length;
+const ANG_STEP = (Math.PI*2)/N;
+const ANG_OFF  = -Math.PI/2;
+
+function pt(i, r) {
+  const a = ANG_OFF + i * ANG_STEP;
+  return [CX + Math.cos(a)*r, CY + Math.sin(a)*r];
+}
+
+function drawRadar(prog) {
+  CTX.clearRect(0,0,CW,CH);
+
+  /* rings */
+  for (let ring=1; ring<=5; ring++) {
+    CTX.beginPath();
+    for (let i=0; i<N; i++) {
+      const [x,y] = pt(i, R*(ring/5));
+      i===0 ? CTX.moveTo(x,y) : CTX.lineTo(x,y);
+    }
+    CTX.closePath();
+    CTX.strokeStyle = ring===5 ? 'rgba(255,255,255,.1)' : 'rgba(255,255,255,.04)';
+    CTX.lineWidth = 1;
+    CTX.stroke();
+
+    /* ring number */
+    if (ring%2===0) {
+      const [rx,ry] = pt(0, R*(ring/5));
+      CTX.fillStyle='rgba(255,255,255,.18)';
+      CTX.font='10px Outfit';
+      CTX.textAlign='center';
+      CTX.fillText(String(ring*20), rx+6, ry-4);
+    }
+  }
+
+  /* axes */
+  for (let i=0; i<N; i++) {
+    CTX.beginPath();
+    CTX.moveTo(CX,CY);
+    const [ax,ay] = pt(i,R);
+    CTX.lineTo(ax,ay);
+    CTX.strokeStyle='rgba(255,255,255,.07)';
+    CTX.lineWidth=1;
+    CTX.stroke();
+  }
+
+  /* filled polygon */
+  const grd = CTX.createRadialGradient(CX,CY,0,CX,CY,R);
+  grd.addColorStop(0,'rgba(56,189,248,.38)');
+  grd.addColorStop(1,'rgba(167,139,250,.1)');
+  CTX.beginPath();
+  for (let i=0; i<N; i++) {
+    const [x,y] = pt(i, R * (SCORES[i].value/100) * prog);
+    i===0 ? CTX.moveTo(x,y) : CTX.lineTo(x,y);
+  }
+  CTX.closePath();
+  CTX.fillStyle=grd;
+  CTX.fill();
+
+  /* stroke */
+  CTX.beginPath();
+  for (let i=0; i<N; i++) {
+    const [x,y] = pt(i, R * (SCORES[i].value/100) * prog);
+    i===0 ? CTX.moveTo(x,y) : CTX.lineTo(x,y);
+  }
+  CTX.closePath();
+  CTX.strokeStyle='rgba(56,189,248,.85)';
+  CTX.lineWidth=2;
+  CTX.stroke();
+
+  /* data points */
+  for (let i=0; i<N; i++) {
+    const [x,y] = pt(i, R * (SCORES[i].value/100) * prog);
+    CTX.beginPath();
+    CTX.arc(x,y,5,0,Math.PI*2);
+    CTX.fillStyle=SCORES[i].color;
+    CTX.fill();
+    CTX.strokeStyle='#07070f';
+    CTX.lineWidth=2;
+    CTX.stroke();
+  }
+
+  /* labels */
+  if (prog > 0.5) {
+    const LR = R + 56;
+    CTX.textBaseline='middle';
+    CTX.font='600 12px Outfit';
+    for (let i=0; i<N; i++) {
+      const [lx,ly] = pt(i, LR);
+      CTX.fillStyle='rgba(238,242,255,.82)';
+      const lines = SCORES[i].short.split('\n');
+      lines.forEach((line, j) => {
+        CTX.textAlign = lx < CX-4 ? 'right' : lx > CX+4 ? 'left' : 'center';
+        const lineY = ly + (j - (lines.length-1)/2) * 16;
+        CTX.fillText(line, lx, lineY);
+      });
+    }
+  }
+}
+
+/* initial static frame */
+drawRadar(0);
+
+/* ═══════════════════════════════════════
+   INTERSECTION OBSERVER
+═══════════════════════════════════════ */
+let radarDone = false, barsDone = false, counterDone = false;
+
+function animateRadar() {
+  if (radarDone) return;
+  radarDone = true;
+  const t0 = performance.now();
+  const DUR = 1400;
+  function frame(now) {
+    const p = Math.min((now-t0)/DUR, 1);
+    const e = 1 - Math.pow(1-p, 3);
+    drawRadar(e);
+    if (p<1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+function animateBars() {
+  if (barsDone) return;
+  barsDone = true;
+  setTimeout(() => {
+    document.querySelectorAll('.bar-fill').forEach(b => {
+      b.style.width = b.dataset.w + '%';
+    });
+  }, 250);
+}
+
+function animateCounters() {
+  if (counterDone) return;
+  counterDone = true;
+  document.querySelectorAll('[data-target]').forEach(el => {
+    const target = parseInt(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    const t0 = performance.now();
+    const DUR = 1600;
+    function frame(now) {
+      const p = Math.min((now-t0)/DUR, 1);
+      const e = 1 - Math.pow(1-p, 3);
+      el.textContent = Math.round(e*target) + suffix;
+      if (p<1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  });
+}
+
+/* scroll reveal */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* radar trigger */
+const radarObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { animateRadar(); animateBars(); } });
+}, { threshold: 0.25 });
+radarObs.observe(CVS);
+
+/* counter trigger */
+const counterObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) animateCounters(); });
+}, { threshold: 0.3 });
+document.querySelectorAll('.win-card').forEach(c => counterObs.observe(c));
+</script>
+</body>
+</html>
